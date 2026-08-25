@@ -28,4 +28,16 @@ async function markSent(awb) {
   await axios.patch(url, { orderPackedMsgSent: true });
 }
 
-module.exports = { getPendingCustomers, markSent };
+async function getAllCustomers() {
+  const url = buildUrl('customers');
+  const { data } = await axios.get(url);
+  if (!data) return [];
+  return Object.entries(data).map(([awb, customer]) => ({ awb, ...customer }));
+}
+
+async function deleteCustomer(awb) {
+  const url = buildUrl(`customers/${awb}`);
+  await axios.delete(url);
+}
+
+module.exports = { getPendingCustomers, markSent, getAllCustomers, deleteCustomer };

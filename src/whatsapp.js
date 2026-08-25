@@ -5,7 +5,7 @@ const {
   META_PHONE_NUMBER_ID,
   META_TEMPLATE_NAME,
   META_TEMPLATE_LANGUAGE,
-  META_HEADER_IMAGE_MEDIA_ID,
+  META_HEADER_IMAGE_URL,
   META_API_VERSION,
 } = process.env;
 
@@ -24,7 +24,7 @@ function buildPayload(customer) {
         {
           type: 'header',
           parameters: [
-            { type: 'image', image: { id: META_HEADER_IMAGE_MEDIA_ID } },
+            { type: 'image', image: { link: META_HEADER_IMAGE_URL } },
           ],
         },
         {
